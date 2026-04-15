@@ -1,0 +1,29 @@
+[project]
+name = "alfred-fibonacci-workflow"
+version = "1.0.0"
+description = "Alfred workflow for calculating Fibonacci numbers, sequences, membership checks, and the golden ratio"
+requires-python = ">=3.9"
+license = "MIT"
+
+[tool.semantic_release]
+version_toml = ["pyproject.toml:project.version"]
+tag_format = "v{version}"
+commit_message = "chore(release): v{version}"
+build_command = "sh build.sh"
+commit_parser = "conventional"
+major_on_zero = false
+
+[tool.semantic_release.branches.main]
+match = "main"
+
+[tool.semantic_release.commit_parser_options]
+minor_tags = ["feat"]
+patch_tags = ["fix", "perf"]
+
+[tool.semantic_release.remote]
+type = "github"
+token = { env = "GH_TOKEN" }
+
+[tool.semantic_release.publish]
+dist_glob_patterns = ["dist/*"]
+upload_to_vcs_release = true
