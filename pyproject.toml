@@ -9,7 +9,7 @@ license = "MIT"
 version_toml = ["pyproject.toml:project.version"]
 tag_format = "v{version}"
 commit_message = "chore(release): v{version}"
-build_command = "sh build.sh"
+build_command = "python3 build.py"
 commit_parser = "conventional"
 major_on_zero = false
 
