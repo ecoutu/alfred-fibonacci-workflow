@@ -81,6 +81,10 @@ def surrounding_fibs(num):
     return a, idx - 1, b, idx
 
 
+# Upper bound for check/near modes — F(1000) has 209 digits
+MAX_VALUE = fibonacci(MAX_N)
+
+
 # ---------------------------------------------------------------------------
 # Alfred JSON helpers
 # ---------------------------------------------------------------------------
@@ -182,6 +186,8 @@ def handle_check(raw):
     n = parse_int(raw)
     if n is None:
         return [error_item("Enter a non-negative number", f"'{raw}' is not valid")]
+    if n > MAX_VALUE:
+        return [error_item(f"Value must be <= F({MAX_N})", f"{raw} exceeds the maximum")]
 
     found, idx = is_fibonacci(n)
     if found:
@@ -211,6 +217,8 @@ def handle_nearest(raw):
     n = parse_int(raw)
     if n is None:
         return [error_item("Enter a non-negative number", f"'{raw}' is not valid")]
+    if n > MAX_VALUE:
+        return [error_item(f"Value must be <= F({MAX_N})", f"{raw} exceeds the maximum")]
 
     fib_val, idx = nearest_fibonacci(n)
     dist = abs(n - fib_val)
