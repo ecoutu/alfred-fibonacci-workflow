@@ -1,6 +1,6 @@
 [project]
 name = "alfred-fibonacci-workflow"
-version = "1.0.0"
+version = "1.0.1"
 description = "Alfred workflow for calculating Fibonacci numbers, sequences, membership checks, and the golden ratio"
 requires-python = ">=3.9"
 license = "MIT"
